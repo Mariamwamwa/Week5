@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{% if form.instance.pk %}Edit{% else %}Add{% endif %} Student
+{% endblock %}
+
+{% block content %}
+<h1>{% if form.instance.pk %}Edit{% else %}Add{% endif %} Student</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}  <!-- renders all fields with validation errors -->
+    <button type="submit">Submit</button>
+</form>
+
+<a href="{% url 'student_list' %}">Back to Student List</a>
+{% endblock %}
